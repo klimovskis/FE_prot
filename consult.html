@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultation - Ben WINKLER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <div class="w-16 bg-white border-r border-slate-200 flex flex-col items-center py-6 gap-2 z-20 shadow-sm shrink-0">
+        <a href="doctors_list.html" class="mb-6 p-2 bg-slate-800 rounded-lg shadow-sm cursor-pointer hover:bg-slate-700 transition-colors" title="Zurück zum Arzt Dashboard">
+            <i data-lucide="layout-dashboard" class="text-white" width="24" height="24"></i>
+        </a>
+        <div class="w-8 h-0.5 bg-slate-200 mb-2"></div>
+        <a href="dashboard.html" class="p-3 bg-blue-600 text-white rounded-xl mb-2 cursor-pointer shadow-lg" title="Übersicht">
+            <i data-lucide="activity" width="20" height="20"></i>
+        </a>
+        <!-- Link to the Consultation Screen -->
+        <a href="consult.html" class="p-3 text-slate-400 hover:bg-slate-100 rounded-xl mb-2 cursor-pointer" title="Konsultation">
+            <i data-lucide="stethoscope" width="20" height="20"></i>
+        </a>
+        <div class="flex-grow"></div>
+        <div class="p-3 text-slate-400 hover:bg-slate-100 rounded-xl mb-2 cursor-pointer" title="Abmelden">
+            <i data-lucide="log-out" width="20" height="20"></i>
+        </div>
+    </div>
+
+
+    <!-- Main Editor Area -->
+    <div class="flex-1 flex gap-6 p-6 overflow-hidden">
+
+        <!-- Editor -->
+        <div class="flex-1 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+            <div class="p-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-100 p-2 rounded-lg text-blue-600">
+                        <i data-lucide="file-text" width="20"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-800">Consultation Note</h2>
+                        <p class="text-xs text-slate-500">Subject: Ben WINKLER (ADHP-5634)</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-md px-2 py-1 mr-2">
+                        <span class="text-xs font-bold text-slate-500">Status:</span>
+                        <select class="text-xs font-bold text-slate-700 bg-transparent outline-none cursor-pointer">
+                            <option value="draft">Draft</option>
+                            <option value="final">Final</option>
+                        </select>
+                    </div>
+                    <button class="flex items-center gap-2 px-3 py-1.5 bg-blue-600 text-white text-xs font-bold rounded hover:bg-blue-700 transition-colors">
+                        <i data-lucide="save" width="14"></i> Save & Preview PDF
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 p-6 bg-slate-50 overflow-y-auto">
+                <div class="bg-white shadow-sm border border-slate-200 min-h-full p-12 mx-auto max-w-3xl">
+
+                    <textarea id="note-editor" class="w-full h-[1500px] resize-none outline-none text-slate-800 leading-relaxed font-mono p-2 text-sm" spellcheck="false">1. TITEL
+===================================================================
+Telefonische ärztliche Befundbesprechung nach 7-Tage-Langzeit-EKG-Patch bei positivem Smartphone-PPG-Screening im Rahmen des Austrian Digital Heart Programs (ADHP).
+
+RECHTLICHER HINWEIS:
+Im Rahmen des ADHP-Projekts erfolgte keine Verordnung oder Änderung einer Medikation durch das Studienzentrum. Therapeutische Entscheidungen und Verordnungen erfolgen ausschließlich durch die behandelnde Ärztin / den behandelnden Arzt. Es besteht kein Arzt-Patienten-Verhältnis im rechtlichen Sinne zwischen der Patientin / dem Patienten und dem Studienzentrum.
+Die Beratung erfolgte orientiert an den Vorhofflimmer-Leitlinien 2024 der Europäischen Gesellschaft für Kardiologie.
+
+
+2. VORLIEGENDE BASISINFORMATIONEN
+===================================================================
+
+PATIENTENINFORMATION:
++----------------------+-----------------------------+
+| Name                 | Ben WINKLER                 |
+| Geburtsdatum         | 12. Feber 1983              |
+| Alter                | 43                          |
+| Größe                | 160 cm                      |
+| Gewicht              | 117 kg                      |
+| BMI                  | 45.7                        |
++----------------------+-----------------------------+
+
+AKTUELLE MEDIKATION:
++----------------------+-------------+------------+
+| Medikament           | Schema      | Zusatzinfo |
++----------------------+-------------+------------+
+| Thrombo-ASS 50µg     | 1-0-0-0     | -          |
+| Elontril 100mg       | 0-0-1-0     | -          |
++----------------------+-------------+------------+
+
+BEGLEITBEFUNDE:
+Folgende vorliegende Befunde wurden besprochen (sofern vorhanden):
+- Laborparameter (z. B. HbA1c, Lipide, Nierenfunktion, NT-proBNP)
+- Relevante Vorerkrankungen
+- Echokardiografie
+
+
+3. SCHLAGANFALLRISIKO (CHA₂DS₂-VASc)
+===================================================================
+[Hier Score einfügen]
+
+
+4. ERGEBNIS DES 7-TAGE-EKG-PATCHES
+===================================================================
+[Hier Befund-Textbaustein einfügen]
+
+
+5. EKG-GESPRÄCH
+===================================================================
+[Hier Antikoagulations-Textbaustein einfügen]
+
+
+6. KOMORBIDITÄTEN & RISIKOFAKTOREN (AF-CARE – C)
+===================================================================
+[Hier Risikofaktoren-Textbaustein einfügen]
+
+
+7. WEITERE FRAGEN
+===================================================================
+[Hier Fragen-Textbaustein einfügen]
+
+
+8. WEITERES VORGEHEN
+===================================================================
+</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar: Clinical Context & Text Modules -->
+        <div class="w-80 xl:w-96 2xl:w-[28rem] flex flex-col gap-4 shrink-0 transition-all duration-300">
+
+            <!-- Clinical Context (CHA2DS2-VASc & VHF Status) -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex items-center gap-2">
+                    <i data-lucide="activity" class="text-blue-600" width="16"></i>
+                    <h3 class="font-bold text-slate-700 text-sm">Clinical Context</h3>
+                </div>
+                <div class="p-4 space-y-4">
+                    <!-- VHF Status Dropdown -->
+                    <div>
+                        <label class="text-xs font-bold text-slate-400 uppercase block mb-1">VHF Status</label>
+                        <select class="w-full p-2 bg-slate-50 border border-slate-200 rounded text-sm font-bold text-slate-700 outline-none focus:border-blue-500">
+                            <option value="pending" selected>Ausstehend (Pending)</option>
+                            <option value="confirmed">Bestätigt (Confirmed)</option>
+                            <option value="rejected">Ausgeschlossen (Rejected)</option>
+                        </select>
+                    </div>
+
+                    <!-- CHA2DS2-VASc Calculator -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+                        <div class="flex justify-between items-center mb-2 border-b border-slate-200 pb-2">
+                            <span class="text-xs font-bold text-slate-700">CHA₂DS₂-VASc Score</span>
+                            <span id="score-display" class="text-lg font-bold text-slate-600 bg-white px-3 py-0.5 rounded shadow-sm border border-slate-200">0</span>
+                        </div>
+
+                        <div class="space-y-1" id="risk-factors">
+                            <label class="flex items-center gap-2 text-[10px] text-slate-600 cursor-pointer hover:bg-slate-100 p-1 rounded transition-colors">
+                                <input type="checkbox" value="1" class="risk-checkbox accent-blue-600" id="rf-chf">
+                                <span class="flex-1 font-medium">Herzinsuffizienz (+1)</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-[10px] text-slate-600 cursor-pointer hover:bg-slate-100 p-1 rounded transition-colors">
+                                <input type="checkbox" value="1" class="risk-checkbox accent-blue-600" id="rf-htn">
+                                <span class="flex-1 font-medium">Hypertonie (+1)</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-[10px] text-slate-600 cursor-pointer hover:bg-slate-100 p-1 rounded transition-colors">
+                                <input type="checkbox" value="2" class="risk-checkbox accent-blue-600" id="rf-age75">
+                                <span class="flex-1 font-medium">Alter ≥ 75 (+2)</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-[10px] text-slate-600 cursor-pointer hover:bg-slate-100 p-1 rounded transition-colors">
+                                <input type="checkbox" value="1" class="risk-checkbox accent-blue-600" id="rf-dm">
+                                <span class="flex-1 font-medium">Diabetes (+1)</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-[10px] text-slate-600 cursor-pointer hover:bg-slate-100 p-1 rounded transition-colors">
+                                <input type="checkbox" value="2" class="risk-checkbox accent-blue-600" id="rf-stroke">
+                                <span class="flex-1 font-medium">Schlaganfall/TIA (+2)</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-[10px] text-slate-600 cursor-pointer hover:bg-slate-100 p-1 rounded transition-colors">
+                                <input type="checkbox" value="1" class="risk-checkbox accent-blue-600" id="rf-vasc">
+                                <span class="flex-1 font-medium">Gefäßerkrankung (+1)</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-[10px] text-slate-600 cursor-pointer hover:bg-slate-100 p-1 rounded transition-colors">
+                                <input type="checkbox" value="1" class="risk-checkbox accent-blue-600" id="rf-age65">
+                                <span class="flex-1 font-medium">Alter 65-74 (+1)</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-[10px] text-slate-600 cursor-pointer hover:bg-slate-100 p-1 rounded transition-colors">
+                                <input type="checkbox" value="1" class="risk-checkbox accent-blue-600" id="rf-sex">
+                                <span class="flex-1 font-medium">Weibliches Geschlecht (+1)</span>
+                            </label>
+                        </div>
+
+                        <button onclick="insertChadVascText()" class="w-full mt-3 bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold py-2 rounded flex items-center justify-center gap-2 transition-colors shadow-sm">
+                            <i data-lucide="plus-circle" width="14"></i> Text einfügen
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Modules -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex-1 overflow-y-auto">
+                <h3 class="font-bold text-slate-700 mb-4 flex items-center gap-2 text-sm">
+                    <i data-lucide="clipboard-list" class="text-blue-500" width="16"></i> Text Modules
+                </h3>
+
+                <div class="space-y-6">
+                    <!-- Category: Befund -->
+                    <div>
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase mb-2">Befund (Findings)</h4>
+                        <div class="space-y-2">
+                            <button onclick="insertSectionText('Im durchgeführten 7-Tage-Langzeit-EKG wurde Vorhofflimmern dokumentiert. Die Patientin / der Patient wurde ausführlich über das Krankheitsbild, mögliche Symptome, damit verbundene Risiken (insbesondere Schlaganfall und Herzinsuffizienz) sowie über grundlegende Therapieoptionen informiert.', 4)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">VHF nachgewiesen</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Im durchgeführten 7-Tage-Langzeit-EKG wurde kein Vorhofflimmern dokumentiert. Dieser Befund wurde mit der Patientin / dem Patienten ausführlich besprochen...', 4)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Kein VHF Nachweis</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Zusätzlich wurden im Langzeit-EKG folgende weitere Herzrhythmusstörungen dokumentiert: ____________________________________________. Die Bedeutung dieses Befundes und das weitere Vorgehen wurden mit der Patientin / dem Patienten besprochen.', 4)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Andere Rhythmusstörungen</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category: OAK -->
+                    <div>
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase mb-2">Antikoagulation (OAK)</h4>
+                        <div class="space-y-2">
+                            <button onclick="insertSectionText('Auf Grundlage der vorliegenden patientenspezifischen Informationen und gemäß den aktuellen ESC-Leitlinien wird eine Prüfung der Indikation zur oralen Antikoagulation empfohlen. Hierzu bitten wir um eine zeitnahe Vorstellung bei der behandelnden Ärztin / dem behandelnden Arzt zur Evaluation und gegebenenfalls Verordnung einer geeigneten Medikation (z. B. DOAK).', 5)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">OAK Empfohlen</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Auf Grundlage der vorliegenden Informationen ergibt sich derzeit keine eindeutige Empfehlung zur oralen Antikoagulation. Eine individuelle Nutzen-Risiko-Abwägung durch die behandelnde Ärztin / den behandelnden Arzt wird empfohlen.', 5)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">OAK nicht empfohlen</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category: Risikofaktoren -->
+                    <div>
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase mb-2">Risikofaktoren (AF-CARE)</h4>
+                        <div class="space-y-2">
+                            <button onclick="insertSectionText('Bei bestehender arterieller Hypertonie wurde die Führung eines Blutdrucktagebuchs mit mindestens zwei täglichen Messungen empfohlen. Eine ärztliche Evaluation hinsichtlich Therapiestart oder -optimierung im niedergelassenen Bereich wurde angeraten.', 6)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Hypertonie</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Eine Gewichtsreduktion wurde als prognostisch relevanter Faktor erläutert. Es wurde eine Gewichtsreduktion von etwa 10 % des Ausgangsgewichts empfohlen.', 6)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Gewichtsreduktion</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Bei reduzierte linksventrikuläre Ejektionsfraktion wurde eine zeitnahe Vorstellung bei der behandelnden Ärztin / dem behandelnden Arzt zur Therapieeinleitung oder -optimierung empfohlen.', 6)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">LVEF reduziert</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Alkoholkarenz bzw. -reduktion auf <= 3 Getränke pro Woche wurde empfohlen.', 6)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Alkoholkarenz</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Regelmäßige körperliche Aktivität wurde im Sinne der kardiovaskulären Prävention angeraten.', 6)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Körperliche Aktivität</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Bei einem erhöhtem HbA1c im Blutbild wird eine Vorstellung bei der behandelnden Ärztin/beim behandelnden Arzt zum Therapiestart/zur Therapieoptimierung und zum ausschöpfen anderer Optionen wie Gewichtsreduktion, Gesunde Ernährung, … empfohlen.', 6)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Erhöhtes HbA1c</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Bei bekanntem Nikotinabusus wurde ein vollständiger Rauchstopp empfohlen.', 6)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Nikotinabusus</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Bei Verdacht auf obstruktives Schlafapnoesyndrom wurde eine weiterführende Diagnostik angeregt.', 6)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Schlafapnoe Verdacht</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category: Fragen -->
+                    <div>
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase mb-2">Fragen</h4>
+                        <div class="space-y-2">
+                            <button onclick="insertSectionText('Die Patientin/der Patient hat keine weiteren Fragen.', 7)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Keine Fragen</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                            <button onclick="insertSectionText('Mit der Patientin/dem Patienten wurden folgende Fragen geklärt: ____________________________________________', 7)" class="w-full text-left p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all group relative">
+                                <span class="text-xs font-bold text-slate-700 block">Fragen geklärt</span>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 bg-blue-500 text-white p-0.5 rounded shadow-sm"><i data-lucide="plus" width="12"></i></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Basic function to insert text into the textarea at cursor position
+        function insertText(text) {
+            const textarea = document.getElementById('note-editor');
+            const cursorPos = textarea.selectionStart;
+            const textBefore = textarea.value.substring(0, cursorPos);
+            const textAfter = textarea.value.substring(cursorPos, textarea.value.length);
+
+            textarea.value = textBefore + text + textAfter;
+
+            // Set cursor position after inserted text
+            textarea.selectionStart = cursorPos + text.length;
+            textarea.selectionEnd = cursorPos + text.length;
+            textarea.focus();
+        }
+
+        // Logic for CHA2DS2-VASc calculation
+        function updateScore() {
+            let total = 0;
+            document.querySelectorAll('.risk-checkbox').forEach(cb => {
+                if(cb.checked) total += parseInt(cb.value);
+            });
+            document.getElementById('score-display').innerText = total;
+
+            const display = document.getElementById('score-display');
+            if (total >= 2) {
+                display.classList.remove('text-slate-600', 'border-slate-200');
+                display.classList.add('text-red-600', 'border-red-200', 'bg-red-50');
+            } else {
+                display.classList.add('text-slate-600', 'border-slate-200', 'bg-white');
+                display.classList.remove('text-red-600', 'border-red-200', 'bg-red-50');
+            }
+        }
+
+        // Add event listeners to checkboxes
+        document.querySelectorAll('.risk-checkbox').forEach(cb => {
+            cb.addEventListener('change', updateScore);
+        });
+
+        // Function to insert text into specific sections intelligently
+        function insertSectionText(text, sectionId) {
+            const textarea = document.getElementById('note-editor');
+            let placeholder = "";
+            let header = "";
+            let nextHeader = "";
+
+            switch(sectionId) {
+                case 3:
+                    header = "3. SCHLAGANFALLRISIKO (CHA₂DS₂-VASc)\n===================================================================";
+                    placeholder = "[Hier Score einfügen]";
+                    nextHeader = "4. ERGEBNIS DES 7-TAGE-EKG-PATCHES";
+                    break;
+                case 4:
+                    header = "4. ERGEBNIS DES 7-TAGE-EKG-PATCHES\n===================================================================";
+                    placeholder = "[Hier Befund-Textbaustein einfügen]";
+                    nextHeader = "5. EKG-GESPRÄCH";
+                    break;
+                case 5:
+                    header = "5. EKG-GESPRÄCH\n===================================================================";
+                    placeholder = "[Hier Antikoagulations-Textbaustein einfügen]";
+                    nextHeader = "6. KOMORBIDITÄTEN & RISIKOFAKTOREN (AF-CARE – C)";
+                    break;
+                case 6:
+                    header = "6. KOMORBIDITÄTEN & RISIKOFAKTOREN (AF-CARE – C)\n===================================================================";
+                    placeholder = "[Hier Risikofaktoren-Textbaustein einfügen]";
+                    nextHeader = "7. WEITERE FRAGEN";
+                    break;
+                case 7:
+                    header = "7. WEITERE FRAGEN\n===================================================================";
+                    placeholder = "[Hier Fragen-Textbaustein einfügen]";
+                    nextHeader = "8. WEITERES VORGEHEN";
+                    break;
+            }
+
+            // Clean up text if adding multiple items (add bullet for list items in sec 6)
+            if (sectionId === 6) {
+                text = "- " + text;
+            }
+
+            // Logic 1: Replace placeholder if it exists (First Item)
+            if (textarea.value.includes(placeholder)) {
+                textarea.value = textarea.value.replace(placeholder, text);
+            }
+            // Logic 2: Append to section if header exists (Subsequent Items)
+            else if (textarea.value.includes(header)) {
+
+                // If we know the next header, we insert BEFORE it
+                if (nextHeader && textarea.value.includes(nextHeader)) {
+                    const parts = textarea.value.split(nextHeader);
+                    // parts[0] includes everything up to the next header.
+                    // We trim the end to remove excess newlines, add our text, then add spacing before next header
+                    textarea.value = parts[0].trimEnd() + "\n" + text + "\n\n\n" + nextHeader + parts[1];
+                } else {
+                    // Fallback: If it's the last section or next header not found
+                    // We split by current header and append to the end of that chunk?
+                    // No, simpler to just append to document end if it's the last section.
+                    // But here we rely on the nextHeader strategy primarily.
+                    insertText(text); // Basic cursor insert as fallback
+                }
+            }
+        }
+
+        // Specific function for the Score button which uses Section 3
+        function insertChadVascText() {
+            const score = document.getElementById('score-display').innerText;
+            const text = `Der CHA₂DS₂-VASc-Score beträgt anhand der vorliegenden Informationen insgesamt ${score}/9 Punkte. Die Bedeutung dieses Scores für das individuelle Schlaganfallrisiko und die mögliche Indikation zur oralen Antikoagulation wurde mit der Patientin / dem Patienten besprochen.`;
+            insertSectionText(text, 3);
+        }
+    </script>
+</body>
+</html>

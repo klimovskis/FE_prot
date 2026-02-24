@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arzt Dashboard - PulseControl</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+
+        .card {
+            @apply bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden;
+        }
+        .section-title {
+            @apply text-sm font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-2;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <div class="w-16 bg-white border-r border-slate-200 flex flex-col items-center py-6 gap-2 z-20 shadow-sm shrink-0">
+        <div class="mb-6 p-2 bg-blue-600 rounded-lg shadow-blue-200 cursor-pointer" onclick="window.location.reload()">
+            <i data-lucide="heart-pulse" class="text-white" width="24" height="24"></i>
+        </div>
+
+        <div class="flex-grow"></div>
+        <div class="p-3 text-slate-400 hover:bg-slate-100 rounded-xl mb-2 cursor-pointer" title="Abmelden">
+            <i data-lucide="log-out" width="20" height="20"></i>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden">
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-slate-200 flex justify-between items-center px-8 shadow-sm z-10 shrink-0">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800">Arzt Dashboard</h1>
+                <p class="text-xs text-slate-500">Willkommen zurück, Dr. Coordinator</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs font-medium text-slate-500">Heute, 15. Juli 2026</span>
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-xs">DC</div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-hidden">
+            <div class="h-full grid grid-cols-12">
+
+                <!-- LEFT & MIDDLE: Tasks Areas (Scrollable) -->
+                <div class="col-span-8 p-8 overflow-y-auto h-full">
+                    <div class="max-w-4xl mx-auto space-y-8">
+
+                        <!-- SECTION 1: TMC 2 CALLS -->
+                        <div>
+                            <h2 class="section-title">
+                                <i data-lucide="phone" width="16"></i> Anstehende TMC 2 Gespräche
+                            </h2>
+                            <div class="space-y-3">
+
+                                <!-- Task: Call Today (Green Highlight) -->
+                                <div class="card border-l-4 border-l-emerald-500 ring-1 ring-emerald-100 bg-emerald-50/30 hover:shadow-md transition-shadow">
+                                    <div class="p-4 flex items-center justify-between">
+                                        <div class="flex items-center gap-4">
+                                            <div class="flex flex-col items-center justify-center w-14 h-14 bg-emerald-100 rounded-lg text-emerald-700 border border-emerald-200">
+                                                <span class="text-xs font-bold uppercase">Heute</span>
+                                                <span class="text-lg font-bold">13:30</span>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-bold text-slate-800 text-lg">Ben WINKLER</h3>
+                                                <div class="flex items-center gap-2 text-sm text-slate-600">
+                                                    <span class="flex items-center gap-1"><i data-lucide="file-check" width="14"></i> VHF bestätigt</span>
+                                                    <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                                                    <span>TMC 2 Abschlussgespräch</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a href="dashboard.html" class="px-4 py-2 bg-emerald-600 text-white text-sm font-bold rounded-lg hover:bg-emerald-700 shadow-sm flex items-center gap-2 transition-colors animate-pulse">
+                                            <i data-lucide="video" width="16"></i> Patientenakte öffnen und Anruf starten
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Task: Call Tomorrow (Normal) -->
+                                <div class="card hover:bg-slate-50 transition-colors opacity-70">
+                                    <div class="p-4 flex items-center justify-between">
+                                        <div class="flex items-center gap-4">
+                                            <div class="flex flex-col items-center justify-center w-14 h-14 bg-slate-100 rounded-lg text-slate-500 border border-slate-200">
+                                                <span class="text-[10px] font-bold uppercase">Morgen</span>
+                                                <span class="text-sm font-bold">09:00</span>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-bold text-slate-700 text-lg">Maria MUSTER</h3>
+                                                <div class="flex items-center gap-2 text-sm text-slate-500">
+                                                    <span>TMC 2 Abschlussgespräch</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="px-4 py-2 bg-white border border-slate-200 text-slate-400 text-sm font-bold rounded-lg cursor-not-allowed">
+                                            Geplant
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- SECTION 2: ECG ANALYSIS -->
+                        <div>
+                            <div class="flex justify-between items-end mb-3">
+                                <h2 class="section-title mb-0">
+                                    <i data-lucide="activity" width="16"></i> Offene EKG-Analysen
+                                </h2>
+                                <span class="bg-blue-100 text-blue-700 text-[10px] px-2 py-0.5 rounded-full font-bold">4 Offen</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-3">
+
+                                <!-- Task 1: Ben Winkler (Critical) -->
+                                <a href="dashboard.html" class="card hover:border-blue-300 transition-colors group block">
+                                    <div class="p-4 flex justify-between items-start">
+                                        <div class="flex gap-4">
+                                            <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center font-bold text-sm border border-red-100 shrink-0">BW</div>
+                                            <div>
+                                                <div class="flex items-center gap-2 mb-1">
+                                                    <h3 class="font-bold text-slate-800">Ben WINKLER</h3>
+                                                    <span class="bg-red-100 text-red-600 text-[10px] px-1.5 py-0.5 rounded border border-red-200 font-bold">KRITISCH</span>
+                                                </div>
+                                                <p class="text-xs text-slate-500">Ereignis #5 (14.04.2025) • Verdacht auf Vorhofflimmern</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-bold text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">Öffnen</span>
+                                            <i data-lucide="chevron-right" class="text-slate-300 group-hover:text-blue-500 transition-colors"></i>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <!-- Task 2: Ben Winkler (Routine) -->
+                                <a href="dashboard.html" class="card hover:border-blue-300 transition-colors group block">
+                                    <div class="p-4 flex justify-between items-start">
+                                        <div class="flex gap-4">
+                                            <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm border border-blue-100 shrink-0">BW</div>
+                                            <div>
+                                                <div class="flex items-center gap-2 mb-1">
+                                                    <h3 class="font-bold text-slate-800">Ben WINKLER</h3>
+                                                    <span class="bg-slate-100 text-slate-500 text-[10px] px-1.5 py-0.5 rounded border border-slate-200 font-bold">Routine</span>
+                                                </div>
+                                                <p class="text-xs text-slate-500">Ereignis #6 (15.04.2025) • Rhythmuskontrolle</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-bold text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">Öffnen</span>
+                                            <i data-lucide="chevron-right" class="text-slate-300 group-hover:text-blue-500 transition-colors"></i>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <!-- Task 3: Max Mustermann -->
+                                <div class="card hover:border-blue-300 transition-colors group cursor-pointer">
+                                    <div class="p-4 flex justify-between items-start">
+                                        <div class="flex gap-4">
+                                            <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center font-bold text-sm border border-slate-200 shrink-0">MM</div>
+                                            <div>
+                                                <div class="flex items-center gap-2 mb-1">
+                                                    <h3 class="font-bold text-slate-800">Max MUSTERMANN</h3>
+                                                    <span class="bg-slate-100 text-slate-500 text-[10px] px-1.5 py-0.5 rounded border border-slate-200 font-bold">Routine</span>
+                                                </div>
+                                                <p class="text-xs text-slate-500">Ereignis #2 (14.04.2025) • Bradykardie Verdacht</p>
+                                            </div>
+                                        </div>
+                                        <i data-lucide="chevron-right" class="text-slate-300 group-hover:text-blue-500 transition-colors"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Task 4: Julia Test -->
+                                <div class="card hover:border-blue-300 transition-colors group cursor-pointer">
+                                    <div class="p-4 flex justify-between items-start">
+                                        <div class="flex gap-4">
+                                            <div class="w-10 h-10 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center font-bold text-sm border border-orange-100 shrink-0">JT</div>
+                                            <div>
+                                                <div class="flex items-center gap-2 mb-1">
+                                                    <h3 class="font-bold text-slate-800">Julia TEST</h3>
+                                                    <span class="bg-orange-100 text-orange-600 text-[10px] px-1.5 py-0.5 rounded border border-orange-200 font-bold">Prio Hoch</span>
+                                                </div>
+                                                <p class="text-xs text-slate-500">Ereignis #1 (13.04.2025) • Tachykardie</p>
+                                            </div>
+                                        </div>
+                                        <i data-lucide="chevron-right" class="text-slate-300 group-hover:text-blue-500 transition-colors"></i>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RIGHT: Calendar Area (Fixed Sidebar) -->
+                <div class="col-span-4 bg-white border-l border-slate-200 h-full flex flex-col">
+                    <div class="p-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                        <h2 class="font-bold text-slate-700 flex items-center gap-2">
+                            <i data-lucide="calendar" class="text-blue-600" width="18"></i> Terminkalender
+                        </h2>
+                        <div class="flex bg-white rounded border border-slate-200">
+                            <button class="px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-slate-50 border-r border-slate-200">Tag</button>
+                            <button class="px-2 py-1 text-[10px] font-bold text-blue-600 bg-blue-50">Woche</button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto p-4">
+                        <!-- Calendar Grid Simulation -->
+                        <div class="space-y-1">
+
+                            <!-- 13:00 Slot -->
+                            <div class="flex gap-2">
+                                <span class="text-[10px] text-slate-400 w-8 pt-2 text-right">13:00</span>
+                                <div class="flex-1 border-t border-slate-100 min-h-[60px] relative">
+                                    <!-- Appointment Block - Links to Patient -->
+                                    <a href="dashboard.html" class="absolute top-4 left-0 right-0 bg-emerald-100 border-l-4 border-emerald-500 p-2 rounded text-xs cursor-pointer hover:bg-emerald-200 transition-colors shadow-sm block">
+                                        <div class="flex justify-between font-bold text-emerald-900">
+                                            <span>Ben WINKLER</span>
+                                            <span>13:30</span>
+                                        </div>
+                                        <div class="text-emerald-700 text-[10px]">TMC 2 Consultation</div>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 14:00 Slot -->
+                            <div class="flex gap-2">
+                                <span class="text-[10px] text-slate-400 w-8 pt-2 text-right">14:00</span>
+                                <div class="flex-1 border-t border-slate-100 min-h-[60px]"></div>
+                            </div>
+
+                            <!-- 15:00 Slot -->
+                            <div class="flex gap-2">
+                                <span class="text-[10px] text-slate-400 w-8 pt-2 text-right">15:00</span>
+                                <div class="flex-1 border-t border-slate-100 min-h-[60px]"></div>
+                            </div>
+
+                            <!-- 16:00 Slot -->
+                            <div class="flex gap-2">
+                                <span class="text-[10px] text-slate-400 w-8 pt-2 text-right">16:00</span>
+                                <div class="flex-1 border-t border-slate-100 min-h-[60px]"></div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-slate-100">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase mb-3">Morgen, 16. Juli</h3>
+                            <div class="flex gap-2 mb-2">
+                                <span class="text-[10px] text-slate-400 w-8 pt-2 text-right">09:00</span>
+                                <div class="flex-1 border-t border-slate-100 min-h-[60px] relative">
+                                    <div class="absolute top-0 left-0 right-0 bg-blue-50 border-l-4 border-blue-400 p-2 rounded text-xs text-slate-600 opacity-60">
+                                        <span class="font-bold">Maria MUSTER</span><br>
+                                        TMC 2 Consultation
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

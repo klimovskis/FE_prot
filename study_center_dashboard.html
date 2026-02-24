@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studienzentrum Dashboard - PulseControl</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+
+        /* Platform Standard Card */
+        .card {
+            @apply bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden;
+        }
+
+        /* Task Types Colors */
+        .task-tmc1 { @apply border-l-4 border-l-purple-500 bg-white hover:bg-purple-50/30; }
+        .task-logistic { @apply border-l-4 border-l-amber-500 bg-white hover:bg-amber-50/30; }
+        .task-orga { @apply border-l-4 border-l-blue-500 bg-white hover:bg-blue-50/30; }
+        .task-tmc2 { @apply border-l-4 border-l-cyan-500 bg-white hover:bg-cyan-50/30; }
+        .task-tmc3 { @apply border-l-4 border-l-emerald-500 bg-white hover:bg-emerald-50/30; }
+
+        /* Badge Colors */
+        .badge-tmc1 { @apply bg-purple-50 text-purple-700 border-purple-200; }
+        .badge-logistic { @apply bg-amber-50 text-amber-700 border-amber-200; }
+        .badge-orga { @apply bg-blue-50 text-blue-700 border-blue-200; }
+        .badge-tmc2 { @apply bg-cyan-50 text-cyan-700 border-cyan-200; }
+        .badge-tmc3 { @apply bg-emerald-50 text-emerald-700 border-emerald-200; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Premium Input Fields for Sidebar */
+        .input-field {
+            @apply w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <div class="w-16 bg-slate-900 flex flex-col items-center py-6 gap-2 z-20 shadow-xl shrink-0">
+        <a href="study_center_dashboard.html" class="mb-6 p-2 bg-blue-600 rounded-lg shadow-blue-500/50 cursor-pointer hover:bg-blue-500 transition-colors">
+            <i data-lucide="heart-pulse" class="text-white" width="24" height="24"></i>
+        </a>
+
+        <!-- ACTIVE: Dashboard -->
+        <div class="p-3 bg-white/20 text-white rounded-xl mb-1 cursor-pointer transition-colors shadow-inner border border-white/10" title="Studienzentrum Dashboard">
+            <i data-lucide="building" width="20" height="20"></i>
+        </div>
+
+        <div class="w-8 h-px bg-slate-800 my-1"></div>
+
+        <!-- Kanban Statuses (Pipelines) -->
+        <a href="study_center_patient_list.html" class="p-3 text-slate-400 hover:text-purple-400 hover:bg-purple-500/10 rounded-xl mb-1 cursor-pointer transition-colors" title="Phase: TMC 1 (Erstkontakt)">
+            <i data-lucide="phone-outgoing" width="20" height="20"></i>
+        </a>
+        <a href="study_center_patient_list.html" class="p-3 text-slate-400 hover:text-amber-400 hover:bg-amber-500/10 rounded-xl mb-1 cursor-pointer transition-colors" title="Phase: Logistik (EKG)">
+            <i data-lucide="package" width="20" height="20"></i>
+        </a>
+        <a href="study_center_patient_list.html" class="p-3 text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 rounded-xl mb-1 cursor-pointer transition-colors" title="Phase: Organisation (Termine)">
+            <i data-lucide="calendar-plus" width="20" height="20"></i>
+        </a>
+        <a href="study_center_patient_list.html" class="p-3 text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 rounded-xl mb-1 cursor-pointer transition-colors" title="Phase: TMC 2 (Befunde)">
+            <i data-lucide="video" width="20" height="20"></i>
+        </a>
+        <a href="study_center_patient_list.html" class="p-3 text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 rounded-xl mb-1 cursor-pointer transition-colors" title="Phase: TMC 3 (Follow-up)">
+            <i data-lucide="headphones" width="20" height="20"></i>
+        </a>
+
+        <div class="w-8 h-px bg-slate-800 my-1"></div>
+
+        <a href="doctor_dashboard.html" class="p-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl mb-2 cursor-pointer transition-colors" title="Arzt Dashboard">
+            <i data-lucide="stethoscope" width="20" height="20"></i>
+        </a>
+        <a href="patient_dashboard.html" class="p-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl mb-2 cursor-pointer transition-colors" title="Patienten Profil">
+            <i data-lucide="users" width="20" height="20"></i>
+        </a>
+
+        <div class="flex-grow"></div>
+        <div class="p-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl mb-2 cursor-pointer transition-colors" title="Einstellungen">
+            <i data-lucide="settings" width="20" height="20"></i>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden relative">
+
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-slate-200 flex justify-between items-center px-8 shadow-sm z-10 shrink-0">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    Studienzentrum <span class="bg-slate-100 text-slate-500 text-xs px-2 py-0.5 rounded font-medium border border-slate-200">Leitstelle</span>
+                </h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <!-- Search Bar -->
+                <div class="flex items-center gap-2 text-sm font-medium text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-100 transition-all">
+                    <i data-lucide="search" width="16" class="text-slate-400"></i>
+                    <input type="text" placeholder="Patienten suchen..." class="bg-transparent outline-none w-48 placeholder-slate-400 text-slate-700">
+                </div>
+                <!-- Profile -->
+                <div class="flex items-center gap-3 border-l border-slate-200 pl-6 cursor-pointer">
+                    <div class="text-right">
+                        <p class="text-xs font-bold text-slate-700">Studien Team</p>
+                        <p class="text-[10px] text-slate-500">Admin</p>
+                    </div>
+                    <div class="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-bold text-sm border border-blue-200">
+                        SZ
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto p-8">
+            <div class="max-w-[1600px] mx-auto space-y-8">
+
+                <!-- SECTION 1: STUDY PIPELINE -->
+                <div class="card p-6 border-b-4 border-b-blue-600">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-bold text-slate-700 flex items-center gap-2 text-sm uppercase tracking-wide">
+                            <i data-lucide="bar-chart-2" class="text-blue-600" width="18"></i> Studienverlauf (Patienten pro Phase)
+                        </h2>
+                        <div class="bg-slate-800 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">
+                            Gesamt: 2.453 Patienten
+                        </div>
+                    </div>
+
+                    <!-- Phased Kanban-Style Pipeline -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+                        <!-- Phase 1 -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-inner">
+                            <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-1">1. Screening</h3>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center shadow-sm">
+                                    <span class="text-xs font-medium text-slate-600">Registriert</span>
+                                    <span class="text-sm font-bold text-slate-800">2.453</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center shadow-sm">
+                                    <span class="text-xs font-medium text-slate-600 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-500"></span> PPG Positiv</span>
+                                    <span class="text-sm font-bold text-slate-800">840</span>
+                                </div>
+                                <a href="study_center_patient_list.html" class="block bg-purple-50 p-3 rounded-xl border border-purple-200 flex justify-between items-center shadow-sm hover:border-purple-400 hover:bg-purple-100 transition-colors cursor-pointer group">
+                                    <span class="text-xs font-bold text-purple-700 flex items-center gap-1.5"><i data-lucide="phone-outgoing" width="14" class="group-hover:scale-110 transition-transform"></i> TMC 1 (Erstkontakt)</span>
+                                    <span class="text-sm font-black text-purple-700">45</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-inner">
+                            <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-1">2. Diagnostik</h3>
+                            <div class="space-y-2">
+                                <a href="study_center_patient_list.html" class="block bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center shadow-sm hover:border-amber-300 transition-colors cursor-pointer group">
+                                    <span class="text-xs font-medium text-slate-600 flex items-center gap-1.5"><i data-lucide="package" width="12" class="text-amber-500 group-hover:scale-110 transition-transform"></i> EKG Logistik</span>
+                                    <span class="text-sm font-bold text-slate-800">15</span>
+                                </a>
+                                <a href="study_center_patient_list.html" class="block bg-amber-50 p-3 rounded-xl border border-amber-200 flex justify-between items-center shadow-sm hover:border-amber-300 hover:bg-amber-100 transition-colors cursor-pointer group">
+                                    <span class="text-xs font-bold text-amber-700 flex items-center gap-1.5"><i data-lucide="download-cloud" width="12" class="group-hover:scale-110 transition-transform"></i> EKG empfangen</span>
+                                    <span class="text-sm font-black text-amber-700">18</span>
+                                </a>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center shadow-sm">
+                                    <span class="text-xs font-medium text-slate-600 flex items-center gap-1.5"><i data-lucide="check-circle" width="12" class="text-emerald-500"></i> EKG ausgewertet</span>
+                                    <span class="text-sm font-bold text-slate-800">12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-inner">
+                            <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-1">3. Konsultation</h3>
+                            <div class="space-y-2">
+                                <a href="study_center_patient_list.html" class="block bg-blue-50 p-3 rounded-xl border border-blue-200 flex justify-between items-center shadow-sm hover:border-blue-400 hover:bg-blue-100 transition-colors cursor-pointer group">
+                                    <span class="text-xs font-bold text-blue-700 flex items-center gap-1.5"><i data-lucide="calendar-plus" width="12" class="group-hover:scale-110 transition-transform"></i> Terminfindung</span>
+                                    <span class="text-sm font-black text-blue-700">34</span>
+                                </a>
+                                <a href="study_center_patient_list.html" class="block bg-cyan-50 p-3 rounded-xl border border-cyan-200 flex justify-between items-center shadow-sm hover:border-cyan-400 hover:bg-cyan-100 transition-colors cursor-pointer group">
+                                    <span class="text-xs font-bold text-cyan-700 flex items-center gap-1.5"><i data-lucide="video" width="12" class="group-hover:scale-110 transition-transform"></i> TMC 2</span>
+                                    <span class="text-sm font-black text-cyan-700">15</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-inner">
+                            <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-1">4. Follow-up</h3>
+                            <div class="space-y-2">
+                                <a href="study_center_patient_list.html" class="block bg-emerald-50 p-3 rounded-xl border border-emerald-200 flex justify-between items-center shadow-sm hover:border-emerald-400 hover:bg-emerald-100 transition-colors cursor-pointer group">
+                                    <span class="text-xs font-bold text-emerald-700 flex items-center gap-1.5"><i data-lucide="headphones" width="12" class="group-hover:scale-110 transition-transform"></i> TMC 3</span>
+                                    <span class="text-sm font-black text-emerald-700">232</span>
+                                </a>
+
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-xs font-bold text-slate-600">Studienende</span>
+                                        <span class="text-sm font-black text-slate-800">462</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 mb-1">
+                                        <div class="bg-slate-500 h-1.5 rounded-full" style="width: 55%"></div>
+                                    </div>
+                                    <p class="text-[9px] text-slate-500 font-medium text-right">
+                                        <strong class="text-slate-700">55%</strong> von PPG Positiv (840)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SECTION 2: TASK MANAGEMENT -->
+                <div class="grid grid-cols-1 xl:grid-cols-4 gap-8">
+
+                    <!-- Task List Column (Spans 3) -->
+                    <div class="xl:col-span-3 card flex flex-col h-[700px]">
+
+                        <!-- Task Header & Filters -->
+                        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center shrink-0">
+                            <h2 class="font-bold text-slate-700 flex items-center gap-2">
+                                <i data-lucide="list-todo" class="text-blue-600" width="20"></i> Aktuelle Arbeitsliste
+                            </h2>
+                            <div class="flex items-center gap-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-slate-400 uppercase">Filter:</span>
+                                    <select id="taskFilter" onchange="filterTasks()" class="text-sm font-bold text-slate-700 bg-white border border-slate-200 rounded-lg px-3 py-1.5 outline-none cursor-pointer hover:border-blue-300 shadow-sm">
+                                        <option value="all">Alle Aufgaben</option>
+                                        <option value="tmc1">TMC 1 (Erstkontakt)</option>
+                                        <option value="logistik">Logistik (EKG)</option>
+                                        <option value="orga">Organisation (Termine)</option>
+                                        <option value="tmc2">TMC 2 (Befundbesprechung)</option>
+                                        <option value="tmc3">TMC 3 (Follow-up)</option>
+                                    </select>
+                                </div>
+                                <button onclick="openSidebar('new')" class="px-3 py-1.5 bg-blue-600 text-white text-xs font-bold rounded-lg hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-1.5">
+                                    <i data-lucide="plus" width="14"></i> Neue Aufgabe
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tasks Container -->
+                        <div class="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50/50" id="taskList">
+
+                            <!-- Task: TMC 1 -->
+                            <div onclick="openSidebar('edit', { name: 'Anna SCHMIDT', id: 'ADHP-8821', type: 'tmc1', due: '2026-07-15', notes: 'Hinweis: 3. Versuch. Bitte EKG Versand abklären.', priority: true, status: 'open' })" class="task-item cursor-pointer flex items-center justify-between p-4 rounded-xl border border-slate-200 shadow-sm transition-all task-tmc1 group" data-category="tmc1">
+                                <div class="flex gap-4 items-center">
+                                    <div class="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center text-purple-600 shadow-sm border border-purple-100 group-hover:bg-purple-100 transition-colors"><i data-lucide="phone-outgoing" width="18"></i></div>
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="text-[10px] px-2 py-0.5 rounded font-bold uppercase badge-tmc1 border">TMC 1</span>
+                                            <h3 class="font-bold text-slate-800 text-sm group-hover:text-purple-700 transition-colors">Initialanruf (PPG Positiv)</h3>
+                                            <span class="text-[10px] text-red-500 font-bold bg-red-50 px-1.5 py-0.5 rounded border border-red-100"><i data-lucide="alert-circle" width="10" class="inline mb-0.5"></i> 3. Versuch</span>
+                                        </div>
+                                        <p class="text-sm text-slate-600">Patient: <strong class="text-slate-800">Anna SCHMIDT</strong> (ADHP-8821)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">Hinweis: 3. Versuch. Bitte EKG Versand abklären.</p>
+                                    </div>
+                                </div>
+                                <a href="patient_dashboard.html" onclick="event.stopPropagation()" class="px-4 py-2 bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-1.5">
+                                    <i data-lucide="user" width="14"></i> Profil
+                                </a>
+                            </div>
+
+                            <!-- Task: Logistik Send -->
+                            <div onclick="openSidebar('edit', { name: 'Thomas MEIER', id: 'ADHP-4102', type: 'logistik', due: '2026-07-14', notes: 'Adresse: Hauptstraße 12, Wien. TMC 1 erfolgreich abgeschlossen.', priority: true, status: 'open' })" class="task-item cursor-pointer flex items-center justify-between p-4 rounded-xl border border-slate-200 shadow-sm transition-all task-logistic group" data-category="logistik">
+                                <div class="flex gap-4 items-center">
+                                    <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-600 shadow-sm border border-amber-100 group-hover:bg-amber-100 transition-colors"><i data-lucide="package" width="18"></i></div>
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="text-[10px] px-2 py-0.5 rounded font-bold uppercase badge-logistic border">Logistik</span>
+                                            <h3 class="font-bold text-slate-800 text-sm group-hover:text-amber-700 transition-colors">EKG Patch versenden</h3>
+                                            <span class="text-[10px] text-red-500 font-bold flex items-center gap-1 bg-red-50 px-2 py-0.5 rounded border border-red-100"><i data-lucide="alert-circle" width="10"></i> Überfällig</span>
+                                        </div>
+                                        <p class="text-sm text-slate-600">Patient: <strong class="text-slate-800">Thomas MEIER</strong> (ADHP-4102)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">Adresse: Hauptstraße 12, Wien. TMC 1 erfolgreich abgeschlossen.</p>
+                                    </div>
+                                </div>
+                                <a href="patient_dashboard.html" onclick="event.stopPropagation()" class="px-4 py-2 bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-1.5">
+                                    <i data-lucide="user" width="14"></i> Profil
+                                </a>
+                            </div>
+
+                            <!-- Task: Logistik Receive -->
+                            <div onclick="openSidebar('edit', { name: 'Lukas WEBER', id: 'ADHP-9934', type: 'logistik', due: '2026-07-15', notes: 'Paket laut Post angekommen. Daten müssen hochgeladen werden.', priority: false, status: 'open' })" class="task-item cursor-pointer flex items-center justify-between p-4 rounded-xl border border-slate-200 shadow-sm transition-all task-logistic group" data-category="logistik">
+                                <div class="flex gap-4 items-center">
+                                    <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-700 shadow-sm border border-amber-100 group-hover:bg-amber-100 transition-colors"><i data-lucide="download-cloud" width="18"></i></div>
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="text-[10px] px-2 py-0.5 rounded font-bold uppercase badge-logistic border">Logistik</span>
+                                            <h3 class="font-bold text-slate-800 text-sm group-hover:text-amber-700 transition-colors">EKG Eingang prüfen & Daten-Upload</h3>
+                                        </div>
+                                        <p class="text-sm text-slate-600">Patient: <strong class="text-slate-800">Lukas WEBER</strong> (ADHP-9934)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">Paket laut Post angekommen. Daten müssen hochgeladen werden.</p>
+                                    </div>
+                                </div>
+                                <a href="patient_dashboard.html" onclick="event.stopPropagation()" class="px-4 py-2 bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-1.5">
+                                    <i data-lucide="user" width="14"></i> Profil
+                                </a>
+                            </div>
+
+                            <!-- Task: Orga (Terminfindung) -->
+                            <div onclick="openSidebar('edit', { name: 'Ben WINKLER', id: 'ADHP-5634', type: 'orga', due: '2026-07-16', notes: 'EKG Auswertung abgeschlossen (VHF Positiv). Arzttermin wird benötigt.', priority: false, status: 'open' })" class="task-item cursor-pointer flex items-center justify-between p-4 rounded-xl border border-slate-200 shadow-sm transition-all task-orga group" data-category="orga">
+                                <div class="flex gap-4 items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shadow-sm border border-blue-100 group-hover:bg-blue-100 transition-colors"><i data-lucide="calendar-plus" width="18"></i></div>
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="text-[10px] px-2 py-0.5 rounded font-bold uppercase badge-orga border">Organisation</span>
+                                            <h3 class="font-bold text-slate-800 text-sm group-hover:text-blue-700 transition-colors">Terminfindung TMC 2</h3>
+                                        </div>
+                                        <p class="text-sm text-slate-600">Patient: <strong class="text-slate-800">Ben WINKLER</strong> (ADHP-5634)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">EKG Auswertung abgeschlossen (VHF Positiv). Arzttermin wird benötigt.</p>
+                                    </div>
+                                </div>
+                                <a href="patient_dashboard.html" onclick="event.stopPropagation()" class="px-4 py-2 bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-1.5">
+                                    <i data-lucide="user" width="14"></i> Profil
+                                </a>
+                            </div>
+
+                            <!-- Task: TMC 2 -->
+                            <div onclick="openSidebar('edit', { name: 'Ben WINKLER', id: 'ADHP-5634', type: 'tmc2', due: '2026-07-15', notes: 'Arzt: Dr. Coordinator. CHA2DS2-VASc & OAK Indikation prüfen.', priority: false, status: 'open' })" class="task-item cursor-pointer flex items-center justify-between p-4 rounded-xl border border-slate-200 shadow-sm transition-all task-tmc2 group" data-category="tmc2">
+                                <div class="flex gap-4 items-center">
+                                    <div class="w-10 h-10 rounded-full bg-cyan-50 flex items-center justify-center text-cyan-600 shadow-sm border border-cyan-100 group-hover:bg-cyan-100 transition-colors"><i data-lucide="video" width="18"></i></div>
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="text-[10px] px-2 py-0.5 rounded font-bold uppercase badge-tmc2 border">TMC 2</span>
+                                            <h3 class="font-bold text-slate-800 text-sm group-hover:text-cyan-700 transition-colors">Befundbesprechung (VHF)</h3>
+                                            <span class="text-[10px] font-bold text-cyan-700 bg-cyan-100 px-2 py-0.5 rounded">Heute 13:30</span>
+                                        </div>
+                                        <p class="text-sm text-slate-600">Patient: <strong class="text-slate-800">Ben WINKLER</strong> (ADHP-5634)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">Arzt: Dr. Coordinator. CHA2DS2-VASc & OAK Indikation prüfen.</p>
+                                    </div>
+                                </div>
+                                <a href="consult_note.html" onclick="event.stopPropagation()" class="px-4 py-2 bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-1.5">
+                                    <i data-lucide="file-text" width="14"></i> Protokoll
+                                </a>
+                            </div>
+
+                            <!-- Task: TMC 3 -->
+                            <div onclick="openSidebar('edit', { name: 'Sabine HUBER', id: 'ADHP-1029', type: 'tmc3', due: '2026-07-15', notes: 'Checkliste durchgehen: OAK Adhärenz und Risikofaktoren.', priority: false, status: 'open' })" class="task-item cursor-pointer flex items-center justify-between p-4 rounded-xl border border-slate-200 shadow-sm transition-all task-tmc3 group" data-category="tmc3">
+                                <div class="flex gap-4 items-center">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 shadow-sm border border-emerald-100 group-hover:bg-emerald-100 transition-colors"><i data-lucide="headphones" width="18"></i></div>
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="text-[10px] px-2 py-0.5 rounded font-bold uppercase badge-tmc3 border">TMC 3</span>
+                                            <h3 class="font-bold text-slate-800 text-sm group-hover:text-emerald-700 transition-colors">Follow-up Call (3 Monate)</h3>
+                                        </div>
+                                        <p class="text-sm text-slate-600">Patient: <strong class="text-slate-800">Sabine HUBER</strong> (ADHP-1029)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">Checkliste durchgehen: OAK Adhärenz und Risikofaktoren.</p>
+                                    </div>
+                                </div>
+                                <a href="tmc3_followup.html" onclick="event.stopPropagation()" class="px-4 py-2 bg-emerald-600 border border-emerald-700 text-white text-xs font-bold rounded-lg hover:bg-emerald-700 transition-colors shadow-sm flex items-center gap-1.5">
+                                    <i data-lucide="headphones" width="14"></i> Starten
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Quick Links & Stats (Spans 1) -->
+                    <div class="xl:col-span-1 space-y-6">
+
+                        <!-- EXTERNAL TOOLS (Moved here from Sidebar) -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="#" target="_blank" class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-400 transition-all flex flex-col items-center justify-center gap-2 text-slate-600 hover:text-blue-600 group">
+                                <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-blue-50 transition-colors">
+                                    <i data-lucide="ticket" width="20"></i>
+                                </div>
+                                <span class="text-xs font-bold text-center">Ticketing<br>Software</span>
+                            </a>
+                            <a href="#" target="_blank" class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-400 transition-all flex flex-col items-center justify-center gap-2 text-slate-600 hover:text-blue-600 group">
+                                <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-blue-50 transition-colors">
+                                    <i data-lucide="trello" width="20"></i>
+                                </div>
+                                <span class="text-xs font-bold text-center">Jira<br>Patch Mgmt</span>
+                            </a>
+                        </div>
+
+                        <!-- STATISTICS CARD -->
+                        <div class="card flex flex-col">
+                            <div class="px-5 py-4 border-b border-slate-100 bg-slate-50 shrink-0">
+                                <h3 class="font-bold text-slate-700 flex items-center gap-2 text-sm uppercase tracking-wide">
+                                    <i data-lucide="check-square" class="text-emerald-500" width="16"></i> Heute erledigt
+                                </h3>
+                            </div>
+
+                            <div class="p-5 flex-1 flex flex-col gap-3">
+
+                                <!-- Stat: TMC 1 -->
+                                <div class="flex items-center justify-between p-3 bg-white border border-slate-100 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100"><i data-lucide="phone-outgoing" width="18"></i></div>
+                                        <div>
+                                            <div class="font-bold text-slate-700 text-sm">TMC 1</div>
+                                            <div class="text-[10px] text-slate-400 uppercase tracking-wide">Erstkontakte</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xl font-black text-slate-800 pr-2">14</div>
+                                </div>
+
+                                <!-- Stat: Logistik -->
+                                <div class="flex items-center justify-between p-3 bg-white border border-slate-100 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100"><i data-lucide="package" width="18"></i></div>
+                                        <div>
+                                            <div class="font-bold text-slate-700 text-sm">Logistik</div>
+                                            <div class="text-[10px] text-slate-400 uppercase tracking-wide">EKG Patches</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xl font-black text-slate-800 pr-2">8</div>
+                                </div>
+
+                                <!-- Stat: Organisation -->
+                                <div class="flex items-center justify-between p-3 bg-white border border-slate-100 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100"><i data-lucide="calendar-check" width="18"></i></div>
+                                        <div>
+                                            <div class="font-bold text-slate-700 text-sm">Termine</div>
+                                            <div class="text-[10px] text-slate-400 uppercase tracking-wide">Organisation</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xl font-black text-slate-800 pr-2">22</div>
+                                </div>
+
+                                <!-- Stat: TMC 2 -->
+                                <div class="flex items-center justify-between p-3 bg-white border border-slate-100 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center border border-cyan-100"><i data-lucide="video" width="18"></i></div>
+                                        <div>
+                                            <div class="font-bold text-slate-700 text-sm">TMC 2</div>
+                                            <div class="text-[10px] text-slate-400 uppercase tracking-wide">Befunde</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xl font-black text-slate-800 pr-2">5</div>
+                                </div>
+
+                                <!-- Stat: TMC 3 -->
+                                <div class="flex items-center justify-between p-3 bg-white border border-slate-100 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100"><i data-lucide="headphones" width="18"></i></div>
+                                        <div>
+                                            <div class="font-bold text-slate-700 text-sm">TMC 3</div>
+                                            <div class="text-[10px] text-slate-400 uppercase tracking-wide">Follow-ups</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xl font-black text-slate-800 pr-2">24</div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: Sidebar Overlay & Slide-over Panel for Tasks -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/40 z-40 hidden transition-opacity opacity-0 backdrop-blur-sm" onclick="closeSidebar()"></div>
+
+        <div id="task-sidebar" class="fixed inset-y-0 right-0 z-50 w-full max-w-[450px] bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-slate-200">
+
+            <!-- Sidebar Header -->
+            <div class="px-6 py-5 border-b border-slate-100 bg-slate-50 flex justify-between items-center shrink-0">
+                <h2 id="sidebar-title" class="font-bold text-slate-800 flex items-center gap-2 text-lg">
+                    <i data-lucide="plus-circle" class="text-blue-600" width="22"></i> Neue Aufgabe
+                </h2>
+                <button onclick="closeSidebar()" class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200 rounded-full transition-colors bg-white shadow-sm border border-slate-200">
+                    <i data-lucide="x" width="18"></i>
+                </button>
+            </div>
+
+            <!-- Sidebar Body (Form) -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-8 bg-white">
+
+                <!-- 1. Patient Selection / Display -->
+                <div id="sidebar-patient-select-container">
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">1. Patient auswählen</label>
+                    <div class="relative">
+                        <div class="flex items-center border border-slate-300 rounded-lg px-3 py-2 bg-white focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/10 transition-all">
+                            <i data-lucide="search" width="16" class="text-slate-400 mr-2"></i>
+                            <input type="text" id="patient-autocomplete-input" oninput="handleAutocomplete()" placeholder="Name oder ADHP-ID tippen..." class="w-full bg-transparent outline-none text-sm text-slate-800 font-medium">
+                        </div>
+
+                        <!-- Autocomplete Dropdown -->
+                        <div id="autocomplete-dropdown" class="absolute top-full left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl overflow-hidden hidden z-50 max-h-48 overflow-y-auto">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Display Selected Patient (Used in Edit Mode or after Autocomplete selection) -->
+                <div id="sidebar-patient-display" class="hidden">
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">1. Patient</label>
+                    <div class="p-3 bg-blue-50/50 border border-blue-200 rounded-xl flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-white text-blue-600 font-bold text-sm flex items-center justify-center border border-blue-100 shadow-sm" id="display-patient-initials">BW</div>
+                            <div>
+                                <p class="font-bold text-slate-800" id="display-patient-name">Ben WINKLER</p>
+                                <p class="text-[10px] text-slate-500 font-mono" id="display-patient-id">ADHP-5634</p>
+                            </div>
+                        </div>
+                        <button id="clear-patient-btn" onclick="clearSelectedPatient()" class="p-1.5 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors" title="Patient ändern">
+                            <i data-lucide="refresh-cw" width="14"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Task Type -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">2. Aufgabentyp</label>
+                    <div class="relative">
+                        <select id="task_type" class="input-field appearance-none cursor-pointer text-slate-700 font-medium">
+                            <option value="" disabled selected>Bitte auswählen...</option>
+                            <option value="tmc1">TMC 1 (Erstkontakt)</option>
+                            <option value="logistik">Logistik (EKG)</option>
+                            <option value="orga">Organisation (Termine)</option>
+                            <option value="tmc2">TMC 2 (Befundbesprechung)</option>
+                            <option value="tmc3">TMC 3 (Follow-up)</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="absolute right-3 top-2.5 text-slate-400 pointer-events-none" width="16"></i>
+                    </div>
+                </div>
+
+                <!-- 3. Due Date -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">3. Ungefähres Fälligkeitsdatum</label>
+                    <input type="date" id="sidebar-due-date" class="input-field text-slate-700 font-medium font-sans">
+                </div>
+
+                <!-- 4. Specific Comment -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">4. Notizen / Kommentar</label>
+                    <textarea id="sidebar-notes" class="input-field min-h-[100px] resize-y leading-relaxed" placeholder="Relevante Notizen für das Team hier eintragen..."></textarea>
+                </div>
+
+                <!-- 5. Task Status -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">5. Aufgabenstatus</label>
+                    <div class="relative">
+                        <select id="sidebar-status" class="input-field appearance-none cursor-pointer text-slate-700 font-medium">
+                            <option value="open">Offen</option>
+                            <option value="paused">Pausiert / Wartend</option>
+                            <option value="completed">Abgeschlossen</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="absolute right-3 top-2.5 text-slate-400 pointer-events-none" width="16"></i>
+                    </div>
+                </div>
+
+                <!-- 6. Priority (Optional) -->
+                <div class="bg-red-50/50 border border-red-100 p-3 rounded-lg">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" id="sidebar-priority" class="w-4 h-4 accent-red-600 rounded">
+                        <span class="text-sm font-bold text-slate-700 group-hover:text-red-700 transition-colors flex items-center gap-1.5">
+                            <i data-lucide="alert-triangle" width="16" class="text-red-500"></i>
+                            Als "Kritisch / Hohe Priorität" markieren
+                        </span>
+                    </label>
+                </div>
+
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="p-6 border-t border-slate-100 bg-slate-50 flex gap-3 shrink-0">
+                <button onclick="closeSidebar()" class="flex-1 py-3 bg-white border border-slate-300 text-slate-700 font-bold rounded-xl hover:bg-slate-100 transition-colors shadow-sm">
+                    Abbrechen
+                </button>
+                <button onclick="saveNewTask()" class="flex-1 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <i data-lucide="save" width="18"></i> Speichern
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function filterTasks() {
+            const filterValue = document.getElementById('taskFilter').value;
+            const tasks = document.querySelectorAll('.task-item');
+
+            tasks.forEach(task => {
+                if (filterValue === 'all' || task.getAttribute('data-category') === filterValue) {
+                    task.style.display = 'flex';
+                } else {
+                    task.style.display = 'none';
+                }
+            });
+        }
+
+        // --- SIDEBAR LOGIC ---
+        let currentMode = 'new'; // 'new' or 'edit'
+
+        function openSidebar(mode, data = null) {
+            currentMode = mode;
+            const sidebar = document.getElementById('task-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const title = document.getElementById('sidebar-title');
+
+            // Reset Fields
+            document.getElementById('patient-autocomplete-input').value = '';
+            document.getElementById('autocomplete-dropdown').classList.add('hidden');
+            document.getElementById('sidebar-due-date').value = '';
+            document.getElementById('sidebar-notes').value = '';
+            document.getElementById('sidebar-priority').checked = false;
+            document.getElementById('task_type').value = '';
+            document.getElementById('sidebar-status').value = 'open';
+
+            if (mode === 'new') {
+                title.innerHTML = '<i data-lucide="plus-circle" class="text-blue-600" width="22"></i> Neue Aufgabe';
+                document.getElementById('sidebar-patient-select-container').classList.remove('hidden');
+                document.getElementById('sidebar-patient-display').classList.add('hidden');
+            } else if (mode === 'edit' && data) {
+                title.innerHTML = '<i data-lucide="edit" class="text-blue-600" width="22"></i> Aufgabe bearbeiten';
+
+                // Hide search, show selected block
+                document.getElementById('sidebar-patient-select-container').classList.add('hidden');
+                document.getElementById('sidebar-patient-display').classList.remove('hidden');
+
+                // Fill patient info
+                document.getElementById('display-patient-name').innerText = data.name;
+                document.getElementById('display-patient-id').innerText = data.id;
+                document.getElementById('display-patient-initials').innerText = data.name.split(' ').map(n=>n[0]).join('').substring(0,2);
+                document.getElementById('clear-patient-btn').style.display = 'none'; // Don't allow changing patient in edit mode
+
+                // Fill form data
+                document.getElementById('sidebar-due-date').value = data.due;
+                document.getElementById('sidebar-notes').value = data.notes;
+                document.getElementById('sidebar-priority').checked = data.priority;
+                const selectType = document.getElementById('task_type');
+                if (selectType) selectType.value = data.type;
+
+                // Fill Status
+                if (data.status) {
+                    document.getElementById('sidebar-status').value = data.status;
+                }
+            }
+
+            // Animate Open
+            sidebar.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+            setTimeout(() => { overlay.classList.remove('opacity-0'); }, 10);
+            lucide.createIcons();
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('task-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+
+            sidebar.classList.add('translate-x-full');
+            overlay.classList.add('opacity-0');
+            setTimeout(() => { overlay.classList.add('hidden'); }, 300);
+        }
+
+        // --- AUTOCOMPLETE LOGIC ---
+        const mockPatients = [
+            { id: 'ADHP-5634', name: 'Ben WINKLER' },
+            { id: 'ADHP-8821', name: 'Anna SCHMIDT' },
+            { id: 'ADHP-4102', name: 'Thomas MEIER' },
+            { id: 'ADHP-9934', name: 'Lukas WEBER' },
+            { id: 'ADHP-1029', name: 'Sabine HUBER' }
+        ];
+
+        function handleAutocomplete() {
+            const query = document.getElementById('patient-autocomplete-input').value.toLowerCase();
+            const dropdown = document.getElementById('autocomplete-dropdown');
+
+            if (query.length < 1) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            const filtered = mockPatients.filter(p => p.name.toLowerCase().includes(query) || p.id.toLowerCase().includes(query));
+
+            if (filtered.length > 0) {
+                dropdown.innerHTML = filtered.map(p => `
+                    <div onclick="selectPatient('${p.name}', '${p.id}')" class="p-3 hover:bg-blue-50 cursor-pointer border-b border-slate-100 last:border-0 flex items-center justify-between group transition-colors">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800 group-hover:text-blue-700">${p.name}</p>
+                            <p class="text-[10px] text-slate-500 font-mono">${p.id}</p>
+                        </div>
+                        <i data-lucide="plus" class="text-slate-300 group-hover:text-blue-600" width="16"></i>
+                    </div>
+                `).join('');
+                dropdown.classList.remove('hidden');
+                lucide.createIcons();
+            } else {
+                dropdown.innerHTML = `<div class="p-3 text-xs text-slate-400 text-center">Kein Patient gefunden.</div>`;
+                dropdown.classList.remove('hidden');
+            }
+        }
+
+        function selectPatient(name, id) {
+            // Hide Search, Show Selected
+            document.getElementById('sidebar-patient-select-container').classList.add('hidden');
+            const display = document.getElementById('sidebar-patient-display');
+            display.classList.remove('hidden');
+
+            document.getElementById('display-patient-name').innerText = name;
+            document.getElementById('display-patient-id').innerText = id;
+            document.getElementById('display-patient-initials').innerText = name.split(' ').map(n=>n[0]).join('').substring(0,2);
+            document.getElementById('clear-patient-btn').style.display = 'block'; // Allow clearing if creating new
+        }
+
+        function clearSelectedPatient() {
+            document.getElementById('sidebar-patient-display').classList.add('hidden');
+            document.getElementById('sidebar-patient-select-container').classList.remove('hidden');
+            document.getElementById('patient-autocomplete-input').value = '';
+            document.getElementById('patient-autocomplete-input').focus();
+        }
+
+        function saveNewTask() {
+            if(currentMode === 'new') {
+                alert("Erfolg: Die neue Aufgabe wurde angelegt und der Liste hinzugefügt.");
+            } else {
+                alert("Erfolg: Die Änderungen wurden gespeichert.");
+            }
+            closeSidebar();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patienten-Dashboard - Ben WINKLER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <div class="w-16 bg-white border-r border-slate-200 flex flex-col items-center py-6 gap-2 z-20 shadow-sm shrink-0">
+        <a href="doctors_list.html" class="mb-6 p-2 bg-slate-800 rounded-lg shadow-sm cursor-pointer hover:bg-slate-700 transition-colors" title="Zurück zum Arzt Dashboard">
+            <i data-lucide="layout-dashboard" class="text-white" width="24" height="24"></i>
+        </a>
+        <div class="w-8 h-0.5 bg-slate-200 mb-2"></div>
+        <div class="p-3 bg-blue-600 text-white rounded-xl mb-2 cursor-pointer shadow-lg" title="Übersicht">
+            <i data-lucide="activity" width="20" height="20"></i>
+        </div>
+        <!-- Link to the Consultation Screen -->
+        <a href="consult.html" class="p-3 text-slate-400 hover:bg-slate-100 rounded-xl mb-2 cursor-pointer" title="Konsultation">
+            <i data-lucide="stethoscope" width="20" height="20"></i>
+        </a>
+        <div class="flex-grow"></div>
+        <div class="p-3 text-slate-400 hover:bg-slate-100 rounded-xl mb-2 cursor-pointer" title="Abmelden">
+            <i data-lucide="log-out" width="20" height="20"></i>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden">
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-slate-200 flex justify-between items-center px-6 shadow-sm z-10 shrink-0">
+            <div class="flex items-center gap-4">
+                <h1 class="text-xl font-bold text-slate-800 tracking-tight">Pulskontrolle Screening</h1>
+                <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded font-medium border border-blue-200">ADHP-5634</span>
+                <span class="bg-amber-100 text-amber-700 text-xs px-2 py-1 rounded font-medium border border-amber-200">Aktives Screening</span>
+            </div>
+            <a href="dashboard.html" class="text-xs font-bold text-slate-500 hover:text-blue-600 flex items-center gap-1">
+                <i data-lucide="arrow-left" width="14"></i> Zurück zum Aufgaben Übersicht
+            </a>
+        </header>
+
+        <!-- Dashboard Grid -->
+        <div class="flex-1 overflow-auto p-6">
+            <div class="grid grid-cols-12 gap-6 max-w-[1600px] mx-auto">
+
+                <!-- LEFT COLUMN (Visualization, Medical Data, Assessment) -->
+                <div class="col-span-12 lg:col-span-8 flex flex-col gap-6">
+
+                    <!-- Alert Banner -->
+                    <div class="bg-orange-50 border border-orange-200 rounded-lg p-4 flex items-start gap-3">
+                        <i data-lucide="alert-triangle" class="text-orange-500 mt-0.5" width="18"></i>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-bold text-orange-800">App-Benutzer-ID nicht initialisiert</h3>
+                            <p class="text-xs text-orange-700 mt-1">Geräte können nicht aktiviert werden. Bitte initialisieren Sie den Benutzer.</p>
+                        </div>
+                        <button class="px-3 py-1.5 bg-white border border-orange-200 text-orange-700 text-xs font-bold rounded hover:bg-orange-100">Initialisieren</button>
+                    </div>
+
+
+
+                    <!-- Medical Assessment Card (ACTION CENTER) -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden border-l-4 border-l-blue-600">
+                        <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-700 flex items-center gap-2">
+                                <i data-lucide="stethoscope" class="text-blue-600" width="18"></i>
+                                Medizinische Beurteilung
+                            </h3>
+                            <span class="text-xs text-blue-600 font-bold bg-blue-100 px-2 py-1 rounded">Handlung erforderlich</span>
+                        </div>
+                        <div class="p-6 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-bold mb-1">Diagnosestatus</p>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-lg font-bold text-slate-800">VHF (Vorhofflimmern)</span>
+                                    <span id="vhf-status-badge" class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-700 border border-amber-200">Ausstehend</span>
+                                </div>
+                            </div>
+                            <!-- Action Button -->
+                            <button onclick="toggleModal('ecg-modal')" id="analyze-btn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg flex items-center gap-2 shadow-md transition-all animate-pulse">
+                                <i data-lucide="activity" width="18"></i> EKG analysieren
+                            </button>
+                        </div>
+                        <div class="px-6 pb-4 flex gap-12 border-t border-slate-100 pt-4">
+                            <div>
+                                <span class="text-xs text-slate-400 block mb-1 font-bold">OAK Status</span>
+                                <span class="text-sm font-bold text-slate-700">Nein (Nicht gestartet)</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block mb-1 font-bold">Nächster Schritt</span>
+                                <span class="text-sm font-bold text-blue-600">TMC 2 Konsultation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pulse Graph -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2"><i data-lucide="smartphone" class="text-blue-500" width="18"></i> Pulsmessungen</h2>
+                            <select class="text-xs bg-white border border-slate-200 rounded px-2 py-1 text-slate-600 outline-none"><option>Letzte 3 Monate</option></select>
+                        </div>
+                        <div class="p-6 bg-white relative h-64 flex items-center justify-center border-b border-slate-100">
+                            <!-- Graph SVG -->
+                            <div class="w-full h-full relative">
+                                <svg viewBox="0 0 800 240" class="w-full h-full drop-shadow-sm">
+                                    <!-- Grid -->
+                                    <line x1="20" y1="200" x2="780" y2="200" stroke="#e2e8f0" stroke-dasharray="4 4" />
+                                    <text x="15" y="204" text-anchor="end" class="text-[10px] fill-slate-400">60</text>
+                                    <line x1="20" y1="150" x2="780" y2="150" stroke="#e2e8f0" stroke-dasharray="4 4" />
+                                    <text x="15" y="154" text-anchor="end" class="text-[10px] fill-slate-400">100</text>
+                                    <line x1="20" y1="100" x2="780" y2="100" stroke="#e2e8f0" stroke-dasharray="4 4" />
+                                    <text x="15" y="104" text-anchor="end" class="text-[10px] fill-slate-400">140</text>
+
+                                    <!-- Safe Zone -->
+                                    <rect x="20" y="100" width="760" height="80" fill="#ecfdf5" opacity="0.5" />
+
+                                    <!-- Trend Line -->
+                                    <polyline points="40,190 120,185 200,188 280,182 360,90 440,170 520,175 600,180 680,185" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" />
+
+                                    <!-- Normal Points -->
+                                    <circle cx="40" cy="190" r="4" class="fill-white stroke-blue-600" stroke-width="2" />
+                                    <circle cx="120" cy="185" r="4" class="fill-white stroke-blue-600" stroke-width="2" />
+                                    <circle cx="200" cy="188" r="4" class="fill-white stroke-blue-600" stroke-width="2" />
+                                    <circle cx="280" cy="182" r="4" class="fill-white stroke-blue-600" stroke-width="2" />
+
+                                    <!-- Critical Point (Clickable) -->
+                                    <g class="cursor-pointer group" onclick="toggleModal('pdf-modal')">
+                                        <circle cx="360" cy="90" r="6" class="fill-red-500 stroke-red-200 transition-all group-hover:r-8" stroke-width="3" />
+                                        <!-- Tooltip -->
+                                        <g class="opacity-100 transition-opacity">
+                                            <rect x="320" y="55" width="80" height="22" rx="4" fill="#1e293b" />
+                                            <text x="360" y="70" text-anchor="middle" class="text-[10px] font-bold fill-white">145 BPM (PDF)</text>
+                                            <path d="M360,77 L355,82 L365,82 Z" fill="#1e293b" />
+                                        </g>
+                                    </g>
+
+                                    <!-- More Points -->
+                                    <circle cx="440" cy="170" r="4" class="fill-white stroke-blue-600" stroke-width="2" />
+                                    <circle cx="520" cy="175" r="4" class="fill-white stroke-blue-600" stroke-width="2" />
+                                    <circle cx="600" cy="180" r="4" class="fill-white stroke-blue-600" stroke-width="2" />
+                                    <circle cx="680" cy="185" r="4" class="fill-white stroke-blue-600" stroke-width="2" />
+
+                                    <!-- Labels -->
+                                    <text x="40" y="230" text-anchor="middle" class="text-[10px] fill-slate-500">17. Mär</text>
+                                    <text x="360" y="230" text-anchor="middle" class="text-[10px] fill-red-600 font-bold">14. Apr</text>
+                                    <text x="680" y="230" text-anchor="middle" class="text-[10px] fill-slate-500">12. Mai</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medication (LEFT COLUMN) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-700 flex items-center gap-2"><i data-lucide="pill" class="text-slate-400" width="18"></i> Medikation</h3>
+                            <button class="text-[10px] bg-white border border-slate-300 px-2 py-1 rounded hover:bg-slate-50 flex items-center gap-1">
+                                <i data-lucide="edit-2" width="10"></i> Bearbeiten
+                            </button>
+                        </div>
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                                <tr>
+                                    <th class="px-6 py-3">Medikament</th>
+                                    <th class="px-4 py-3 text-center">Wirkstoff</th>
+                                    <th class="px-4 py-3 text-center">Dosierung</th>
+                                    <th class="px-4 py-3 text-center">Morgens</th>
+                                    <th class="px-4 py-3 text-center">Mittags</th>
+                                    <th class="px-4 py-3 text-center">Abends</th>
+                                    <th class="px-4 py-3 text-center">Nachts</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="px-6 py-3 font-bold text-slate-700">Thrombo-ASS</td>
+                                    <td class="px-4 py-3 text-center text-slate-500">NSAR</td>
+                                    <td class="px-4 py-3 text-center">50µg</td>
+                                    <td class="px-4 py-3 text-center">1</td>
+                                    <td class="px-4 py-3 text-center">-</td>
+                                    <td class="px-4 py-3 text-center">-</td>
+                                    <td class="px-4 py-3 text-center">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-3 font-bold text-slate-700">Elontril</td>
+                                    <td class="px-4 py-3 text-center text-slate-500">SNDRI</td>
+                                    <td class="px-4 py-3 text-center">100mg</td>
+                                    <td class="px-4 py-3 text-center">-</td>
+                                    <td class="px-4 py-3 text-center">-</td>
+                                    <td class="px-4 py-3 text-center">1</td>
+                                    <td class="px-4 py-3 text-center">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Lab Values & Echo (LEFT COLUMN - Restored with Edit Button) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-700 flex items-center gap-2"><i data-lucide="test-tube" class="text-slate-400" width="18"></i> Laborwerte & Echo</h3>
+                            <button class="text-[10px] bg-white border border-slate-300 px-2 py-1 rounded hover:bg-slate-50 flex items-center gap-1">
+                                <i data-lucide="edit-2" width="10"></i> Bearbeiten
+                            </button>
+                        </div>
+                        <div class="p-6 grid grid-cols-2 gap-8 text-sm">
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase mb-3 border-b pb-1">Labor (22.07.2026)</h4>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between"><span class="text-slate-500">Blutdruck</span><span class="font-bold">115/70 mmHg</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">Troponin T</span><span class="font-bold">0.3 µg/L</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">NT-proBNP</span><span class="font-bold">100 pg/ml</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">Serum Kreatinin</span><span class="font-bold">1.0 mg/dl</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">LDL-C</span><span class="font-bold">110 mg/dl</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">HbA1c</span><span class="font-bold">6.1 %</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">CRP</span><span class="font-bold">0.4 mg/dl</span></div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase mb-3 border-b pb-1">Echokardiografie</h4>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between"><span class="text-slate-500">LVEF</span><span class="font-bold text-blue-600">16% </span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">Septumdicke</span><span class="font-bold">0.8 cm</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">LA Diameter</span><span class="font-bold">3.6 cm</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">LA-ESD</span><span class="font-bold">3.6 cm</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">LA Volumen</span><span class="font-bold">0 ml/m2</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Docs -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-slate-700">Aktuelle Dokumente</h3>
+                            <button class="text-xs text-blue-600 font-medium hover:underline">Alle anzeigen</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <div class="flex items-center justify-between p-3 bg-white border border-slate-100 rounded-lg hover:shadow-md cursor-pointer">
+                                <div class="flex items-center gap-3"><i data-lucide="file-text" class="text-blue-600"></i> <div><p class="text-sm font-medium">Analyse_Bericht.pdf</p><p class="text-[10px] text-slate-400">12.04.2025</p></div></div>
+                                <i data-lucide="download" class="text-slate-300" width="16"></i>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-white border border-slate-100 rounded-lg hover:shadow-md cursor-pointer">
+                                <div class="flex items-center gap-3"><i data-lucide="file-image" class="text-blue-600"></i> <div><p class="text-sm font-medium">EKG_Streifen_v2.png</p><p class="text-[10px] text-slate-400">12.04.2025</p></div></div>
+                                <i data-lucide="download" class="text-slate-300" width="16"></i>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-white border border-slate-100 rounded-lg hover:shadow-md cursor-pointer">
+                                <div class="flex items-center gap-3"><i data-lucide="file-code" class="text-blue-600"></i> <div><p class="text-sm font-medium">Rohdaten.gz</p><p class="text-[10px] text-slate-400">12.04.2025</p></div></div>
+                                <i data-lucide="download" class="text-slate-300" width="16"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-slate-700 flex items-center gap-2"><i data-lucide="clock" width="16"></i> Verlauf & Notizen</h3>
+                            <button class="text-xs text-blue-600 font-medium hover:underline flex items-center gap-1"><i data-lucide="sticky-note" width="12"></i> Notiz hinzufügen</button>
+                        </div>
+                        <div class="space-y-6 border-l-2 border-slate-100 pl-4 relative">
+                            <div class="relative">
+                                <div class="absolute -left-[25px] top-0 bg-blue-50 text-blue-600 border border-blue-100 p-1 rounded-full"><i data-lucide="message-square" width="12" height="12"></i></div>
+                                <div class="flex justify-between mb-1"><span class="text-xs font-bold text-slate-700">Ben Winkler</span><span class="text-[10px] text-slate-400">Heute, 09:30</span></div>
+                                <p class="text-sm text-slate-600 bg-slate-50 p-2 rounded border border-slate-100">Patient berichtet über Schwindel nach dem Frühstück.</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[25px] top-0 bg-amber-50 text-amber-600 border border-amber-100 p-1 rounded-full"><i data-lucide="sticky-note" width="12" height="12"></i></div>
+                                <div class="flex justify-between mb-1"><span class="text-xs font-bold text-slate-700">Helen (Koord)</span><span class="text-[10px] text-slate-400">Gestern, 14:15</span></div>
+                                <p class="text-sm text-slate-600 bg-amber-50 border border-amber-100 p-2 rounded text-amber-900">Interne Notiz: Bitte die fehlerhaften Daten vom 14. April manuell überprüfen.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN (Patient Info, Tasks, Health Profile) -->
+                <div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+
+                    <!-- Patient Card with Video Button -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="bg-slate-50 p-4 border-b border-slate-100 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-700 flex items-center gap-2"><i data-lucide="user" class="text-slate-400" width="16"></i> Patienteninformation</h3>
+                            <button class="text-slate-400 hover:text-blue-600"><i data-lucide="settings" width="16"></i></button>
+                        </div>
+                        <div class="p-4 flex flex-col gap-4">
+                            <div class="flex items-center gap-4 border-b border-slate-50 pb-4">
+                                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-lg">BW</div>
+                                <div><h2 class="text-lg font-bold text-slate-900">Ben WINKLER</h2><p class="text-xs text-slate-500">Hoferstraße 15, Feldkirch</p></div>
+                            </div>
+                            <button onclick="toggleModal('video-modal')" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg flex items-center justify-center gap-2 font-bold text-sm shadow-md transition-all active:scale-95">
+                                <i data-lucide="video" width="18"></i> Videoanruf starten
+                            </button>
+                            <div class="space-y-1 text-sm">
+                                <div class="flex justify-between py-1 border-b border-slate-50"><span class="text-slate-500 text-xs">Geburtsdatum</span><span class="font-medium">12. Feb 1983</span></div>
+                                <div class="flex justify-between py-1 border-b border-slate-50"><span class="text-slate-500 text-xs">SVNr</span><span class="font-medium">8300120283</span></div>
+                                <div class="flex justify-between py-1 border-b border-slate-50"><span class="text-slate-500 text-xs">Email</span><span class="font-medium truncate max-w-[150px] text-right">ben.winkler@gmx.ne</span></div>
+                                <div class="flex justify-between py-1 border-b border-slate-50"><span class="text-slate-500 text-xs">Telefon</span><span class="font-medium">+43-555-2354081</span></div>
+                                <div class="flex justify-between py-1 border-b border-slate-50"><span class="text-slate-500 text-xs">Letzte Sync</span><span class="font-medium">19.01.2026 08:34</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tasks & Appointments -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="bg-slate-50 p-4 border-b border-slate-100 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-700 flex items-center gap-2">
+                                <i data-lucide="briefcase" width="16"></i> Aufgaben & Termine
+                            </h3>
+                            <button onclick="toggleModal('task-modal')" class="flex items-center gap-1 text-[10px] bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700 transition-colors">
+                                <i data-lucide="plus" width="12"></i> Neue Aufgabe
+                            </button>
+                        </div>
+                        <div class="p-4 space-y-3" id="task-list">
+                            <!-- Tasks -->
+                            <div id="task-vhf" class="p-3 bg-white border border-blue-100 shadow-sm rounded-lg hover:border-blue-300 transition-colors">
+                                <div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-800">VHF Analyse</span><span class="text-red-600">Heute</span></div>
+                                <p class="text-xs text-slate-500">EKG Überprüfung notwendig.</p>
+                            </div>
+                            <div class="p-3 bg-slate-100 border border-slate-200 rounded-lg opacity-60">
+                                <div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-600">TMC 2 Konsultation</span><span class="text-slate-400">Ausstehend</span></div>
+                                <p class="text-xs text-slate-500">Gesperrt bis VHF Prüfung.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Merged Health Profile & Risk Parameters -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-50 px-4 py-4 border-b border-slate-100 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-700 flex items-center gap-2 text-sm">
+                                <i data-lucide="user" class="text-slate-400" width="16"></i>
+                                Gesundheitsprofil & Risiken
+                            </h3>
+                            <button class="text-slate-400 hover:text-blue-600 transition-colors">
+                                <i data-lucide="pencil" width="14"></i>
+                            </button>
+                        </div>
+                        <div class="p-4 grid grid-cols-2 gap-3">
+                            <!-- Basic Data -->
+                            <div class="p-2 border rounded bg-slate-50 border-slate-200"><span class="text-[10px] text-slate-400 uppercase font-bold block">Größe</span><span class="text-sm font-bold text-slate-700">160 cm</span></div>
+                            <div class="p-2 border rounded bg-slate-50 border-slate-200"><span class="text-[10px] text-slate-400 uppercase font-bold block">Gewicht</span><span class="text-sm font-bold text-slate-700">117 kg</span></div>
+                            <div class="p-2 border rounded bg-red-50 border-red-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">BMI</span><span class="text-sm font-bold text-red-700">45.7</span></div>
+
+                            <!-- Risks -->
+                            <div class="p-2 border rounded bg-red-50 border-red-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Gefäßerkr.</span><span class="text-sm font-bold text-red-700">Ja</span></div>
+                            <div class="p-2 border rounded bg-emerald-50 border-emerald-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Diabetes</span><span class="text-sm font-bold text-emerald-700">Nein</span></div>
+                            <div class="p-2 border rounded bg-red-50 border-red-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Herzinfarkt</span><span class="text-sm font-bold text-red-700">Ja</span></div>
+                            <div class="p-2 border rounded bg-red-50 border-red-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Bluthochdruck</span><span class="text-sm font-bold text-red-700">Ja</span></div>
+                            <div class="p-2 border rounded bg-emerald-50 border-emerald-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Herzschwäche</span><span class="text-sm font-bold text-emerald-700">Nein</span></div>
+                            <div class="p-2 border rounded bg-red-50 border-red-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Schlaganfall</span><span class="text-sm font-bold text-red-700">Ja</span></div>
+                            <div class="p-2 border rounded bg-emerald-50 border-emerald-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Krebserkr.</span><span class="text-sm font-bold text-emerald-700">Nein</span></div>
+
+                            <!-- Lifestyle -->
+                            <div class="p-2 border rounded bg-red-50 border-red-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Rauchen</span><span class="text-sm font-bold text-red-700">Ja</span></div>
+                            <div class="p-2 border rounded bg-red-50 border-red-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Zigaretten/Tag</span><span class="text-sm font-bold text-red-700">>40</span></div>
+                            <div class="p-2 border rounded bg-red-50 border-red-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Alkohol</span><span class="text-sm font-bold text-red-700">Ja</span></div>
+                            <div class="p-2 border rounded bg-red-50 border-red-100"><span class="text-[10px] text-slate-400 uppercase font-bold block">Alkoholfreq.</span><span class="text-sm font-bold text-red-700">1x/Monat</span></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+
+    <!-- ECG Analysis Modal -->
+    <div id="ecg-modal" class="hidden fixed inset-0 bg-black/80 z-[70] flex items-center justify-center p-4 backdrop-blur-sm animate-in fade-in zoom-in-95 duration-200">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl h-[80vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="activity" class="text-red-500" width="24"></i>
+                    <div>
+                        <h3 class="font-bold text-slate-800">EKG Analyse: Ereignis #5</h3>
+                        <p class="text-xs text-slate-500">14. Apr 2025 • Erkannt: Vorhofflimmern</p>
+                    </div>
+                </div>
+                <button onclick="toggleModal('ecg-modal')"><i data-lucide="x" class="text-slate-400 hover:text-slate-600" width="20"></i></button>
+            </div>
+            <div class="flex-1 bg-slate-900 p-8 flex items-center justify-center relative overflow-hidden">
+                <!-- Mock ECG -->
+                <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, .3) 25%, rgba(255, 255, 255, .3) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, .3) 75%, rgba(255, 255, 255, .3) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, .3) 25%, rgba(255, 255, 255, .3) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, .3) 75%, rgba(255, 255, 255, .3) 76%, transparent 77%, transparent); background-size: 50px 50px;"></div>
+                <svg class="w-full h-48" preserveAspectRatio="none">
+                    <path d="M0,100 L20,100 L25,80 L30,120 L35,100 L50,100 L55,40 L60,160 L65,100 L80,100 L85,90 L90,110 L100,100 L120,100 L125,80 L130,120 L135,100 L150,100 L155,40 L160,160 L165,100 L180,100 L185,90 L190,110 L200,100 L220,100 L225,85 L230,115 L235,100 L250,100 L255,50 L260,150 L265,100 L280,100 L285,90 L290,110 L300,100 L320,100 L325,80 L330,120 L335,100 L350,100 L355,40 L360,160 L365,100 L380,100 L385,90 L390,110 L400,100 L420,100 L425,85 L430,115 L435,100 L450,100 L455,50 L460,150 L465,100 L480,100 L485,90 L490,110 L500,100 L520,100 L525,80 L530,120 L535,100 L550,100 L555,40 L560,160 L565,100 L580,100 L585,90 L590,110 L600,100 L620,100 L625,80 L630,120 L635,100 L650,100 L655,40 L660,160 L665,100 L680,100 L685,90 L690,110 L700,100 L720,100 L725,80 L730,120 L735,100 L750,100 L755,40 L760,160 L765,100 L780,100 L785,90 L790,110 L800,100" fill="none" stroke="#00ff00" stroke-width="2" vector-effect="non-scaling-stroke" transform="scale(1, 1)" />
+                </svg>
+            </div>
+            <div class="p-6 bg-white border-t border-slate-200">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold text-slate-700">Diagnosebestätigung</h4>
+                        <p class="text-sm text-slate-500">Bitte überprüfen Sie den Rhythmusstreifen.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="toggleModal('ecg-modal')" class="px-4 py-2 border border-slate-300 rounded text-slate-600 font-bold hover:bg-slate-50">Verwerfen (Artefakt)</button>
+                        <button onclick="confirmVHF()" class="px-6 py-2 bg-red-600 text-white rounded font-bold hover:bg-red-700 shadow-md">VHF Bestätigen & TMC 2 Planen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Creation Modal -->
+    <div id="task-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-in fade-in zoom-in-95 duration-200">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                <h3 class="font-bold text-slate-800">Aufgabe erfassen</h3>
+                <button onclick="toggleModal('task-modal')"><i data-lucide="x" class="text-slate-400 hover:text-slate-600" width="20"></i></button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Aufgabe</label>
+                    <select id="task-type" class="w-full p-2 border border-slate-200 rounded text-sm focus:border-blue-500 outline-none"><option>TMC 2</option><option>Follow-up</option></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Fällig am</label>
+                    <input type="date" class="w-full p-2 border border-slate-200 rounded text-sm focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Beschreibung</label>
+                    <textarea id="task-desc" class="w-full p-2 border border-slate-200 rounded text-sm focus:border-blue-500 outline-none h-24 resize-none" placeholder="Details..."></textarea>
+                </div>
+            </div>
+            <div class="p-4 border-t bg-slate-50 flex justify-end gap-2">
+                <button onclick="toggleModal('task-modal')" class="px-4 py-2 text-sm text-slate-600 font-bold hover:bg-slate-200 rounded">Abbrechen</button>
+                <button onclick="saveTask()" class="px-4 py-2 text-sm bg-blue-600 text-white font-bold rounded hover:bg-blue-700 shadow-sm">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Modal -->
+    <div id="pdf-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-in fade-in duration-200">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl h-[80vh] flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b bg-slate-50">
+                <h3 class="font-bold flex items-center gap-2 text-slate-700"><i data-lucide="file-text" class="text-red-500" width="20"></i> Medizinischer Bericht</h3>
+                <button onclick="toggleModal('pdf-modal')" class="p-2 hover:bg-slate-200 rounded-full"><i data-lucide="x" class="text-slate-500" width="20"></i></button>
+            </div>
+            <div class="flex-1 bg-slate-200 p-8 overflow-y-auto flex justify-center">
+                <div class="bg-white shadow-lg w-full max-w-lg min-h-full p-8 text-center flex flex-col justify-center text-slate-400">
+                    <i data-lucide="file-text" width="64" height="64" class="mx-auto mb-4 opacity-20"></i>
+                    <p>[PDF Viewer Mockup]</p>
+                    <p class="text-sm">Messbericht: 14. Apr 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="hidden fixed inset-0 bg-black/90 z-[60] flex items-center justify-center">
+        <div class="relative w-full max-w-5xl aspect-video bg-slate-900 rounded-xl overflow-hidden shadow-2xl border border-slate-700">
+            <div class="absolute inset-0 flex items-center justify-center text-center">
+                <div>
+                    <div class="w-24 h-24 bg-slate-700 rounded-full mx-auto mb-4 flex items-center justify-center animate-pulse"><i data-lucide="user" class="text-slate-400" width="48" height="48"></i></div>
+                    <p class="text-slate-300 text-lg">Verbinde mit Ben WINKLER...</p>
+                </div>
+            </div>
+            <div class="absolute bottom-6 right-6 w-48 h-36 bg-slate-800 rounded-lg border-2 border-slate-700 shadow-lg flex items-center justify-center"><p class="text-xs text-slate-500">Du</p></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 flex justify-center"><button class="p-4 bg-red-600 hover:bg-red-700 text-white rounded-full" onclick="toggleModal('video-modal')"><i data-lucide="phone" class="rotate-135" width="24" height="24"></i></button></div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+        }
+
+        function confirmVHF() {
+            // Update UI to show confirmed status
+            const badge = document.getElementById('vhf-status-badge');
+            badge.innerText = "Ja (Bestätigt)";
+            badge.className = "px-2 py-0.5 rounded text-xs font-bold bg-red-100 text-red-700 border border-red-200";
+
+            // Remove Analyze button
+            const btn = document.getElementById('analyze-btn');
+            if(btn) btn.remove();
+
+            // Mark task as done visually
+            const taskEl = document.getElementById('task-vhf');
+            if(taskEl) {
+                taskEl.innerHTML = '<div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-600 line-through">VHF Analyse</span><span class="text-emerald-600">Erledigt</span></div><p class="text-xs text-slate-400">Diagnose bestätigt.</p>';
+                taskEl.className = "p-3 bg-emerald-50 border border-emerald-100 rounded-lg opacity-80";
+            }
+
+            toggleModal('ecg-modal');
+        }
+
+        function saveTask() {
+            const list = document.getElementById('task-list');
+            const type = document.getElementById('task-type').value;
+            const desc = document.getElementById('task-desc').value;
+
+            const newTaskHTML = `
+                <div class="p-3 bg-white border border-blue-100 shadow-sm rounded-lg animate-in fade-in slide-in-from-right-4 duration-300">
+                    <div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-700">${type}</span><span class="text-slate-400">Neu</span></div>
+                    <p class="text-xs text-slate-500">${desc}</p>
+                </div>
+            `;
+            list.insertAdjacentHTML('afterbegin', newTaskHTML);
+            toggleModal('task-modal');
+        }
+    </script>
+</body>
+</html>
